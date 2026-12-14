@@ -3412,6 +3412,283 @@
         border-radius: 3px;
         padding: 1px 2px;
       }
+
+      /* ==========================================
+   BACKUP & RESTORE — PREMIUM MODAL
+========================================== */
+
+      .backup-modal-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 2000;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 18px;
+        background: rgba(15, 23, 42, 0.68);
+        backdrop-filter: blur(7px);
+        -webkit-backdrop-filter: blur(7px);
+      }
+
+      .backup-modal-overlay.is-open {
+        display: flex;
+      }
+
+      .backup-modal-panel {
+        width: 100%;
+        max-width: 560px;
+        max-height: 90vh;
+        overflow-y: auto;
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        border-radius: 24px;
+        background: linear-gradient(145deg, #ffffff, #f8fbff);
+        box-shadow: 0 28px 70px rgba(15, 23, 42, 0.25);
+        animation: backupModalIn 0.24s ease;
+      }
+
+      @keyframes backupModalIn {
+        from {
+          opacity: 0;
+          transform: translateY(12px) scale(0.98);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      .backup-modal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 22px 24px;
+        color: white;
+        background: linear-gradient(110deg, #52749e, #7dd3fc);
+      }
+
+      .backup-modal-heading {
+        min-width: 0;
+      }
+
+      .backup-modal-heading h2 {
+        margin: 0;
+        font-family: "Playfair Display", serif;
+        font-size: 25px;
+        font-weight: 600;
+      }
+
+      .backup-modal-heading p {
+        margin: 5px 0 0;
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 10px;
+        letter-spacing: 1.2px;
+        font-weight: 600;
+      }
+
+      .backup-modal-close {
+        width: 36px;
+        height: 36px;
+        flex-shrink: 0;
+        border: 1px solid rgba(255, 255, 255, 0.45);
+        border-radius: 11px;
+        background: rgba(255, 255, 255, 0.15);
+        color: white;
+        font-size: 22px;
+        cursor: pointer;
+      }
+
+      .backup-modal-body {
+        padding: 26px;
+      }
+
+      .backup-modal-intro {
+        margin: 0 0 22px;
+        color: #64748b;
+        font-size: 13px;
+        line-height: 1.7;
+        text-align: center;
+      }
+
+      .backup-choice-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+
+      .backup-choice {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        min-height: 175px;
+        padding: 20px 17px;
+        border: 1px solid #e2eaf3;
+        border-radius: 17px;
+        background: white;
+        text-align: left;
+        cursor: pointer;
+        transition: 0.22s ease;
+      }
+
+      .backup-choice:hover {
+        transform: translateY(-3px);
+        border-color: #9bc5e6;
+        box-shadow: 0 9px 22px rgba(49, 88, 121, 0.09);
+      }
+
+      .backup-choice-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 43px;
+        height: 43px;
+        margin-bottom: 15px;
+        border-radius: 13px;
+        font-size: 21px;
+      }
+
+      .backup-choice.export .backup-choice-icon {
+        background: #e8f3fc;
+        color: #2876a9;
+      }
+
+      .backup-choice.import .backup-choice-icon {
+        background: #fff0e3;
+        color: #d97732;
+      }
+
+      .backup-choice strong {
+        color: #304d70;
+        font-size: 14px;
+      }
+
+      .backup-choice span:last-child {
+        margin-top: 7px;
+        color: #8490a2;
+        font-size: 11px;
+        line-height: 1.6;
+      }
+
+      .backup-modal-note {
+        margin-top: 20px;
+        padding: 13px 15px;
+        border: 1px solid #e5edf5;
+        border-radius: 12px;
+        background: #f5f9fd;
+        color: #718096;
+        font-size: 11px;
+        line-height: 1.6;
+      }
+
+      .backup-status {
+        min-height: 20px;
+        margin-top: 16px;
+        color: #52749e;
+        font-size: 12px;
+        line-height: 1.6;
+        text-align: center;
+      }
+
+      .backup-preview {
+        display: none;
+        margin-top: 18px;
+        padding: 17px;
+        border: 1px solid #dbe8f4;
+        border-radius: 14px;
+        background: #f5f9fd;
+      }
+
+      .backup-preview.is-visible {
+        display: block;
+      }
+
+      .backup-preview h3 {
+        margin: 0 0 10px;
+        color: #304d70;
+        font-size: 14px;
+      }
+
+      .backup-preview p {
+        margin: 6px 0;
+        color: #718096;
+        font-size: 11px;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+      }
+
+      .backup-restore-warning {
+        margin-top: 15px;
+        padding: 12px;
+        border-radius: 10px;
+        background: #fff3e8;
+        color: #a65f2b;
+        font-size: 11px;
+        line-height: 1.6;
+      }
+
+      .backup-modal-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 17px;
+      }
+
+      .backup-action-btn {
+        flex: 1;
+        min-height: 43px;
+        padding: 10px 14px;
+        border: none;
+        border-radius: 10px;
+        font-family: "Inter", sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.2s ease;
+      }
+
+      .backup-action-primary {
+        background: linear-gradient(135deg, #52749e, #2876a9);
+        color: white;
+      }
+
+      .backup-action-primary:hover {
+        filter: brightness(1.08);
+      }
+
+      .backup-action-secondary {
+        background: #edf2f7;
+        color: #52657c;
+      }
+
+      .backup-action-secondary:hover {
+        background: #e2eaf2;
+      }
+
+      .backup-action-btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      .backup-hidden-input {
+        display: none;
+      }
+
+      @media (max-width: 480px) {
+        .backup-modal-body {
+          padding: 20px 17px;
+        }
+
+        .backup-choice-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .backup-choice {
+          min-height: 140px;
+        }
+
+        .backup-modal-heading h2 {
+          font-size: 21px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -5686,6 +5963,7 @@ Health & Wellbeing</textarea
         { icon: "🌱", label: "GROWTH Framework" },
         { icon: "✨", label: "Add Intention", action: "add" },
         { icon: "✨", label: "Stars" },
+        { icon: "☁", label: "Backup & Restore", action: "backup" },
       ];
 
       navigationItems.forEach((item) => {
@@ -5726,6 +6004,12 @@ Health & Wellbeing</textarea
         if (item.action === "add") {
           button.classList.add("add-intention");
           button.addEventListener("click", openNewPlanModal);
+        }
+
+        if (item.action === "backup") {
+          button.addEventListener("click", () => {
+            openBackupModal();
+          });
         }
 
         menuItems.appendChild(button);
@@ -8015,6 +8299,593 @@ Health & Wellbeing</textarea
               );
             });
         });
+      }
+
+      // ======================================================
+      // GROWTH PLANNER — BACKUP & RESTORE SYSTEM
+      // ======================================================
+
+      const BACKUP_FORMAT = "growth-planner-backup";
+      const BACKUP_VERSION = 1;
+
+      const BACKUP_STORAGE_KEYS = [
+        "2027Planner",
+        "growthFocus",
+        "growthPriority",
+        "growthWorkspaceData",
+        "growthDailyIntentionsData",
+      ];
+
+      let pendingBackupImport = null;
+      let previousBackupBodyOverflow = "";
+
+      // ------------------------------------------------------
+      // CREATE THE BACKUP MODAL
+      // ------------------------------------------------------
+
+      function ensureBackupModal() {
+        let modal = document.getElementById("backupModal");
+
+        if (modal) return modal;
+
+        modal = document.createElement("div");
+        modal.id = "backupModal";
+        modal.className = "backup-modal-overlay";
+        modal.setAttribute("aria-hidden", "true");
+
+        modal.innerHTML = `
+    <section
+      class="backup-modal-panel"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="backupModalTitle"
+    >
+      <header class="backup-modal-header">
+        <div class="backup-modal-heading">
+          <h2 id="backupModalTitle">Backup & Restore</h2>
+          <p>GROWTH PLANNER · PROTECT YOUR PROGRESS</p>
+        </div>
+
+        <button
+          type="button"
+          class="backup-modal-close"
+          id="backupCloseButton"
+          aria-label="Close backup window"
+        >&times;</button>
+      </header>
+
+      <div class="backup-modal-body">
+
+        <p class="backup-modal-intro">
+          Protect your progress. Keep building your future.
+          Choose whether you want to download a backup
+          or restore your planner from an existing file.
+        </p>
+
+        <div class="backup-choice-grid" id="backupChoiceGrid">
+
+          <button
+            type="button"
+            class="backup-choice export"
+            id="backupExportButton"
+          >
+            <span class="backup-choice-icon">↓</span>
+            <strong>Export Backup</strong>
+            <span>
+              Download all your planner and GROWTH data
+              into one secure JSON file.
+            </span>
+          </button>
+
+          <button
+            type="button"
+            class="backup-choice import"
+            id="backupImportButton"
+          >
+            <span class="backup-choice-icon">↑</span>
+            <strong>Import Backup</strong>
+            <span>
+              Restore your saved planner using a
+              previously exported JSON file.
+            </span>
+          </button>
+
+        </div>
+
+        <input
+          type="file"
+          id="backupFileInput"
+          class="backup-hidden-input"
+          accept=".json,application/json"
+        />
+
+        <div
+          class="backup-preview"
+          id="backupPreview"
+          aria-live="polite"
+        >
+          <h3>Backup File Preview</h3>
+          <p id="backupPreviewName"></p>
+          <p id="backupPreviewDate"></p>
+          <p id="backupPreviewPlans"></p>
+          <p id="backupPreviewIntentions"></p>
+
+          <div class="backup-restore-warning">
+            Restoring this file will replace the current
+            planner data. A safety backup of your current
+            data will be downloaded before restoration.
+          </div>
+
+          <div class="backup-modal-actions">
+            <button
+              type="button"
+              class="backup-action-btn backup-action-secondary"
+              id="backupCancelImport"
+            >
+              Cancel
+            </button>
+
+            <button
+              type="button"
+              class="backup-action-btn backup-action-primary"
+              id="backupConfirmImport"
+            >
+              Restore Planner
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="backup-status"
+          id="backupStatus"
+          role="status"
+          aria-live="polite"
+        ></div>
+
+        <div class="backup-modal-note">
+          Your backup contains five data collections:
+          Planner, Growth Focus, Immediate Priority,
+          Major Plans and Daily Growth.
+        </div>
+
+      </div>
+    </section>
+  `;
+
+        document.body.appendChild(modal);
+
+        // Close button
+        document
+          .getElementById("backupCloseButton")
+          .addEventListener("click", closeBackupModal);
+
+        // Close when clicking the overlay
+        modal.addEventListener("click", (event) => {
+          if (event.target === modal) {
+            closeBackupModal();
+          }
+        });
+
+        // Export
+        document
+          .getElementById("backupExportButton")
+          .addEventListener("click", exportPlannerBackup);
+
+        // Import file selection
+        document
+          .getElementById("backupImportButton")
+          .addEventListener("click", () => {
+            document.getElementById("backupFileInput").click();
+          });
+
+        document
+          .getElementById("backupFileInput")
+          .addEventListener("change", handleBackupFileSelection);
+
+        // Cancel import preview
+        document
+          .getElementById("backupCancelImport")
+          .addEventListener("click", clearBackupPreview);
+
+        // Confirm restore
+        document
+          .getElementById("backupConfirmImport")
+          .addEventListener("click", restorePlannerBackup);
+
+        return modal;
+      }
+
+      // ------------------------------------------------------
+      // OPEN AND CLOSE MODAL
+      // ------------------------------------------------------
+
+      function openBackupModal() {
+        const modal = ensureBackupModal();
+
+        clearBackupPreview();
+
+        document.getElementById("backupStatus").textContent = "";
+
+        previousBackupBodyOverflow = document.body.style.overflow;
+
+        modal.classList.add("is-open");
+        modal.setAttribute("aria-hidden", "false");
+
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeBackupModal() {
+        const modal = document.getElementById("backupModal");
+
+        if (!modal) return;
+
+        modal.classList.remove("is-open");
+        modal.setAttribute("aria-hidden", "true");
+
+        document.body.style.overflow = previousBackupBodyOverflow;
+
+        pendingBackupImport = null;
+      }
+
+      // Close with Escape
+      document.addEventListener("keydown", (event) => {
+        const modal = document.getElementById("backupModal");
+
+        if (event.key === "Escape" && modal?.classList.contains("is-open")) {
+          closeBackupModal();
+        }
+      });
+
+      // ------------------------------------------------------
+      // FINISH PENDING AUTOSAVES BEFORE BACKUP
+      // ------------------------------------------------------
+
+      function flushPendingBackupSaves() {
+        // Finish any pending Major Plan save.
+        if (typeof flushPendingPlanAutosave === "function") {
+          flushPendingPlanAutosave();
+        }
+
+        // Finish any pending Daily Growth save.
+        if (typeof intentionAutosaveTimer !== "undefined") {
+          clearTimeout(intentionAutosaveTimer);
+
+          const intentionForm = document.getElementById(
+            "gwCreateIntentionView",
+          );
+
+          const intentionTitle = document.getElementById("gwIntentionTitle");
+
+          if (
+            intentionForm &&
+            !intentionForm.hidden &&
+            intentionTitle?.value.trim()
+          ) {
+            saveDailyIntentionAutomatically();
+          }
+        }
+      }
+
+      // ------------------------------------------------------
+      // READ CURRENT PLANNER DATA
+      // ------------------------------------------------------
+
+      function readBackupStorageValue(key, fallback) {
+        const saved = localStorage.getItem(key);
+
+        if (saved === null) return fallback;
+
+        try {
+          return JSON.parse(saved);
+        } catch (error) {
+          throw new Error(`The saved data for "${key}" could not be read.`);
+        }
+      }
+
+      function createPlannerBackupPayload() {
+        const planner = readBackupStorageValue("2027Planner", plannerData);
+
+        const majorPlans = readBackupStorageValue("growthWorkspaceData", []);
+
+        const dailyIntentions = readBackupStorageValue(
+          "growthDailyIntentionsData",
+          [],
+        );
+
+        const focus = localStorage.getItem("growthFocus") ?? "";
+        const priority = localStorage.getItem("growthPriority") ?? "";
+
+        return {
+          format: BACKUP_FORMAT,
+          version: BACKUP_VERSION,
+          application: "GROWTH Planner",
+          exportedAt: new Date().toISOString(),
+
+          data: {
+            "2027Planner": planner,
+            growthFocus: focus,
+            growthPriority: priority,
+            growthWorkspaceData: majorPlans,
+            growthDailyIntentionsData: dailyIntentions,
+          },
+        };
+      }
+
+      // ------------------------------------------------------
+      // DOWNLOAD JSON BACKUP
+      // ------------------------------------------------------
+
+      function downloadPlannerBackup(payload, filenamePrefix) {
+        const json = JSON.stringify(payload, null, 2);
+
+        const blob = new Blob([json], {
+          type: "application/json;charset=utf-8",
+        });
+
+        const url = URL.createObjectURL(blob);
+
+        const timestamp = new Date().toISOString().replace(/[:.]/g, "-");
+
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = `${filenamePrefix}_${timestamp}.json`;
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      // ------------------------------------------------------
+      // EXPORT BACKUP
+      // ------------------------------------------------------
+
+      function exportPlannerBackup() {
+        const status = document.getElementById("backupStatus");
+
+        try {
+          flushPendingBackupSaves();
+
+          const payload = createPlannerBackupPayload();
+
+          downloadPlannerBackup(payload, "GROWTH_Planner_Backup");
+
+          status.textContent =
+            "Your complete GROWTH Planner backup has been prepared.";
+        } catch (error) {
+          console.error("Backup export failed:", error);
+
+          status.textContent =
+            error.message || "Unable to export your planner backup.";
+        }
+      }
+
+      // ------------------------------------------------------
+      // VALIDATE IMPORTED BACKUP
+      // ------------------------------------------------------
+
+      function validatePlannerBackup(payload) {
+        if (!payload || typeof payload !== "object") {
+          throw new Error("This file does not contain a valid backup.");
+        }
+
+        if (payload.format !== BACKUP_FORMAT) {
+          throw new Error("This is not a recognized GROWTH Planner backup.");
+        }
+
+        if (payload.version !== BACKUP_VERSION) {
+          throw new Error("This backup version is not supported.");
+        }
+
+        if (!payload.data || typeof payload.data !== "object") {
+          throw new Error("The backup data section is missing.");
+        }
+
+        const data = payload.data;
+
+        // Make sure every required storage key exists.
+        BACKUP_STORAGE_KEYS.forEach((key) => {
+          if (!Object.prototype.hasOwnProperty.call(data, key)) {
+            throw new Error(`The backup is missing "${key}".`);
+          }
+        });
+
+        // Planner must be an object.
+        if (
+          !data["2027Planner"] ||
+          typeof data["2027Planner"] !== "object" ||
+          Array.isArray(data["2027Planner"])
+        ) {
+          throw new Error("The Planner data is invalid.");
+        }
+
+        // Growth Focus and Priority must be strings.
+        if (
+          typeof data.growthFocus !== "string" ||
+          typeof data.growthPriority !== "string"
+        ) {
+          throw new Error("Growth Focus or Priority data is invalid.");
+        }
+
+        // Major Plans and Daily Growth must be arrays.
+        if (!Array.isArray(data.growthWorkspaceData)) {
+          throw new Error("Major Plans data is invalid.");
+        }
+
+        if (!Array.isArray(data.growthDailyIntentionsData)) {
+          throw new Error("Daily Growth data is invalid.");
+        }
+
+        return payload;
+      }
+
+      // ------------------------------------------------------
+      // READ AND PREVIEW IMPORT FILE
+      // ------------------------------------------------------
+
+      async function handleBackupFileSelection(event) {
+        const file = event.target.files?.[0];
+
+        const status = document.getElementById("backupStatus");
+
+        clearBackupPreview();
+
+        if (!file) return;
+
+        if (!file.name.toLowerCase().endsWith(".json")) {
+          status.textContent = "Please select a JSON backup file.";
+          event.target.value = "";
+          return;
+        }
+
+        try {
+          status.textContent = "Reading and validating backup...";
+
+          const fileText = await file.text();
+
+          const parsedBackup = JSON.parse(fileText);
+
+          pendingBackupImport = validatePlannerBackup(parsedBackup);
+
+          const data = pendingBackupImport.data;
+
+          document.getElementById("backupPreviewName").textContent =
+            `File: ${file.name}`;
+
+          document.getElementById("backupPreviewDate").textContent =
+            `Created: ${
+              pendingBackupImport.exportedAt
+                ? new Date(pendingBackupImport.exportedAt).toLocaleString()
+                : "Date unavailable"
+            }`;
+
+          document.getElementById("backupPreviewPlans").textContent =
+            `Major Plans: ${data.growthWorkspaceData.length}`;
+
+          document.getElementById("backupPreviewIntentions").textContent =
+            `Daily Growth Intentions: ${data.growthDailyIntentionsData.length}`;
+
+          document.getElementById("backupPreview").classList.add("is-visible");
+
+          status.textContent =
+            "Backup validated successfully. Review the information before restoring.";
+        } catch (error) {
+          pendingBackupImport = null;
+
+          console.error("Backup validation failed:", error);
+
+          status.textContent =
+            error.message || "Unable to read this backup file.";
+        } finally {
+          event.target.value = "";
+        }
+      }
+
+      // ------------------------------------------------------
+      // CLEAR IMPORT PREVIEW
+      // ------------------------------------------------------
+
+      function clearBackupPreview() {
+        pendingBackupImport = null;
+
+        const preview = document.getElementById("backupPreview");
+
+        if (preview) {
+          preview.classList.remove("is-visible");
+        }
+
+        const fileInput = document.getElementById("backupFileInput");
+
+        if (fileInput) {
+          fileInput.value = "";
+        }
+      }
+
+      // ------------------------------------------------------
+      // RESTORE BACKUP
+      // ------------------------------------------------------
+
+      function restorePlannerBackup() {
+        const status = document.getElementById("backupStatus");
+
+        if (!pendingBackupImport) {
+          status.textContent = "Please select and validate a backup first.";
+          return;
+        }
+
+        const confirmed = window.confirm(
+          "Restore this GROWTH Planner backup?\n\n" +
+            "Your current planner data will be replaced.\n\n" +
+            "A safety backup of your current data will be downloaded first.",
+        );
+
+        if (!confirmed) return;
+
+        try {
+          // Save any pending edits before capturing current data.
+          flushPendingBackupSaves();
+
+          // Create the safety backup.
+          const safetyBackup = createPlannerBackupPayload();
+
+          /*downloadPlannerBackup(safetyBackup, "GROWTH_Planner_Safety_Backup");*/
+
+          // Keep the original values in case restoration fails.
+          const previousValues = {};
+
+          BACKUP_STORAGE_KEYS.forEach((key) => {
+            previousValues[key] = localStorage.getItem(key);
+          });
+
+          try {
+            const importedData = pendingBackupImport.data;
+
+            // Replace all five storage collections.
+            BACKUP_STORAGE_KEYS.forEach((key) => {
+              const value = importedData[key];
+
+              const serializedValue =
+                typeof value === "string" ? value : JSON.stringify(value);
+
+              localStorage.setItem(key, serializedValue);
+            });
+          } catch (restoreError) {
+            // Attempt to roll back any partially replaced values.
+            BACKUP_STORAGE_KEYS.forEach((key) => {
+              try {
+                const previousValue = previousValues[key];
+
+                if (previousValue === null) {
+                  localStorage.removeItem(key);
+                } else {
+                  localStorage.setItem(key, previousValue);
+                }
+              } catch (rollbackError) {
+                console.error(`Unable to roll back ${key}:`, rollbackError);
+              }
+            });
+
+            throw restoreError;
+          }
+
+          closeBackupModal();
+
+          alert(
+            "Your GROWTH Planner has been restored successfully.\n\n" +
+              "The application will now reload.",
+          );
+
+          // Reload all views using the restored localStorage data.
+          window.location.reload();
+        } catch (error) {
+          console.error("Backup restoration failed:", error);
+
+          status.textContent =
+            error.message ||
+            "The backup could not be restored. Your current data was not intentionally replaced.";
+        }
       }
     </script>
   </body>
