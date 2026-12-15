@@ -7521,6 +7521,7 @@ Health & Wellbeing</textarea
 
       let currentStarsRecordType = null;
       let currentStarsRecordId = null;
+      let savedStarsSelectionRange = null;
 
       function openStarsDocument(type, recordId) {
         const storageKey =
@@ -8013,6 +8014,11 @@ Health & Wellbeing</textarea
         const content = document.getElementById("starsDocumentContent");
         const selection = window.getSelection();
 
+        if (savedStarsSelectionRange) {
+          selection.removeAllRanges();
+          selection.addRange(savedStarsSelectionRange);
+        }
+
         if (!selection || selection.rangeCount === 0) return;
 
         const range = selection.getRangeAt(0);
@@ -8067,6 +8073,7 @@ Health & Wellbeing</textarea
           applyStarsHighlightRanges(content, [newHighlight]);
 
           selection.removeAllRanges();
+          savedStarsSelectionRange = null;
 
           document.getElementById("starsDocSaveStatus").textContent =
             "HIGHLIGHT SAVED";
@@ -8230,6 +8237,20 @@ Health & Wellbeing</textarea
       /* Open and close the action menu */
 
       starsMenuToggle.addEventListener("click", (event) => {
+        const selection = window.getSelection();
+
+        if (selection && selection.rangeCount > 0 && !selection.isCollapsed) {
+          const range = selection.getRangeAt(0);
+
+          const content = document.getElementById("starsDocumentContent");
+
+          if (
+            content.contains(range.startContainer) &&
+            content.contains(range.endContainer)
+          ) {
+            savedStarsSelectionRange = range.cloneRange();
+          }
+        }
         event.stopPropagation();
 
         const isOpening = starsActionMenu.hidden;
