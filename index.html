@@ -190,6 +190,93 @@
         box-shadow: 0 0 0 3px rgba(125, 211, 252, 0.15);
       }
 
+      /* ================== ANNUAL PLANNER — DATE DISPLAY ================== */
+
+      .planner-month-cell,
+      .planner-theme-cell {
+        font-family: "Playfair Display", serif;
+        font-size: 14px;
+        font-weight: 600;
+        color: #34465a;
+      }
+
+      .planner-category-cell {
+        vertical-align: middle;
+        padding: 12px 10px;
+      }
+
+      .planner-date-item {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        margin-bottom: 9px;
+        white-space: nowrap;
+      }
+
+      .planner-task-dot {
+        width: 9px;
+        height: 9px;
+        min-width: 9px;
+        padding: 0;
+        border: none;
+        border-radius: 50%;
+        background: #e99545;
+        cursor: pointer;
+        transition:
+          transform 0.18s ease,
+          background 0.18s ease;
+      }
+
+      .planner-task-dot:hover {
+        transform: scale(1.3);
+      }
+
+      .planner-task-dot.completed {
+        background: #a9b5be;
+      }
+
+      .planner-task-date {
+        padding: 0;
+        border: none;
+        background: transparent;
+        color: #34465a;
+        font-family: "Inter", sans-serif;
+        font-size: 12px;
+        font-weight: 500;
+        text-align: left;
+        cursor: pointer;
+        transition: color 0.2s ease;
+      }
+
+      .planner-task-date:hover {
+        color: #0284c7;
+      }
+
+      .planner-task-date.completed {
+        color: #9aa5af;
+        text-decoration: line-through;
+      }
+
+      .planner-extra-tasks[hidden] {
+        display: none !important;
+      }
+
+      .planner-more-button {
+        padding: 2px 0;
+        border: none;
+        background: transparent;
+        color: #0284c7;
+        font-family: "Inter", sans-serif;
+        font-size: 10px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .planner-more-button:hover {
+        color: #0369a1;
+        text-decoration: underline;
+      }
+
       /* ================== PREMIUM CATEGORY SELECTOR ================== */
 
       .native-category-select {
@@ -260,9 +347,29 @@
       }
 
       .category-picker-option.selected {
-        background: #e0f2fe;
+        background: transparent;
         color: #0369a1;
         font-weight: 600;
+      }
+
+      .category-picker-option.selected:hover,
+      .category-picker-option.selected:focus-visible,
+      .category-picker-option:hover,
+      .category-picker-option:focus-visible {
+        background: #e0f2fe;
+        color: #0369a1;
+        outline: none;
+      }
+
+      .category-picker-option:hover,
+      .category-picker-option:focus-visible {
+        background: #e0f2fe;
+        color: #0369a1;
+        outline: none;
+      }
+
+      .category-picker-option:focus-visible {
+        box-shadow: inset 0 0 0 1px #7dd3fc;
       }
 
       .modal-textarea {
@@ -622,39 +729,76 @@
       }
 
       .dashboard-welcome {
-        padding: 34px 36px;
-        margin-bottom: 26px;
-        border-radius: 26px;
+        padding: 20px 26px;
+        margin-bottom: 20px;
+        border-radius: 15px;
         background: linear-gradient(
-          135deg,
+          110deg,
           rgba(255, 255, 255, 0.96),
-          rgba(224, 242, 254, 0.82)
+          rgba(224, 242, 254, 0.55)
         );
-        border: 1px solid rgba(255, 255, 255, 0.9);
-        box-shadow: 0 10px 30px rgba(100, 116, 139, 0.08);
+        border: 1px solid rgba(186, 230, 253, 0.45);
+        box-shadow: 0 4px 14px rgba(100, 116, 139, 0.045);
       }
 
       .dashboard-eyebrow {
-        margin: 0 0 12px;
+        margin: 0 0 6px;
         color: #0284c7;
-        font-size: 0.72rem;
+        font-size: 0.62rem;
         font-weight: 700;
-        letter-spacing: 2px;
+        letter-spacing: 1.8px;
       }
 
       .dashboard-welcome h2 {
-        margin: 0 0 12px;
+        margin: 0 0 5px;
         color: #1e3a5f;
         font-family: "Playfair Display", serif;
-        font-size: clamp(1.65rem, 3vw, 2.35rem);
+        font-size: clamp(1.25rem, 2.2vw, 1.7rem);
         font-weight: 600;
+        line-height: 1.35;
       }
 
       .dashboard-welcome > p:last-child {
         margin: 0;
         color: #64748b;
-        font-size: 0.98rem;
-        line-height: 1.7;
+        font-size: 0.84rem;
+        line-height: 1.5;
+      }
+
+      /* ================== DASHBOARD SECTION DIVIDER ================== */
+
+      .dashboard-planning-section {
+        margin-top: 34px;
+        padding-top: 24px;
+        border-top: 1px solid #dbe7ef;
+      }
+
+      .dashboard-section-heading {
+        margin-bottom: 20px;
+      }
+
+      .dashboard-section-heading > span {
+        display: block;
+        margin-bottom: 5px;
+        color: #0284c7;
+        font-size: 0.62rem;
+        font-weight: 700;
+        letter-spacing: 1.8px;
+      }
+
+      .dashboard-section-heading h2 {
+        margin: 0;
+        color: #1e3a5f;
+        font-family: "Playfair Display", serif;
+        font-size: 1.35rem;
+        font-weight: 600;
+      }
+
+      .dashboard-section-heading p {
+        margin: 5px 0 0;
+        color: #8490a2;
+        font-size: 0.82rem;
+        line-height: 1.5;
       }
 
       .dashboard-overview {
@@ -3889,10 +4033,7 @@
         <div class="dashboard-welcome">
           <p class="dashboard-eyebrow">YOUR PERSONAL SPACE</p>
           <h2>Welcome to Your Growth Journey ✨</h2>
-          <p>
-            Every intention is a step forward. Keep building the life you
-            envision.
-          </p>
+          <p>Every intention moves you closer to the life you envision.</p>
         </div>
 
         <div class="dashboard-period">
@@ -4024,163 +4165,174 @@
           </div>
         </div>
 
-        <div class="dashboard-lower">
-          <!-- PROGRESS REVIEW -->
-          <div class="dashboard-panel" id="upcoming-plans">
-            <div class="panel-heading">
-              <div>
-                <h3>Upcoming Intentions</h3>
-                <p class="panel-subtitle">
-                  Review your progress and reflect on what you've accomplished
-                </p>
-              </div>
-            </div>
-
-            <div class="review-controls">
-              <div class="review-field">
-                <label for="review-period">REVIEW PERIOD</label>
-                <select id="review-period">
-                  <option value="3">Last 3 Months</option>
-                  <option value="6">Last 6 Months</option>
-                  <option value="12">Last 12 Months</option>
-                </select>
-              </div>
-
-              <div class="review-field">
-                <label for="review-month">ENDING MONTH</label>
-                <select id="review-month">
-                  <option value="January">January</option>
-                  <option value="February">February</option>
-                  <option value="March">March</option>
-                  <option value="April">April</option>
-                  <option value="May">May</option>
-                  <option value="June">June</option>
-                  <option value="July">July</option>
-                  <option value="August">August</option>
-                  <option value="September">September</option>
-                  <option value="October">October</option>
-                  <option value="November">November</option>
-                  <option value="December">December</option>
-                </select>
-              </div>
-
-              <div class="review-field">
-                <label for="review-year">YEAR</label>
-                <select id="review-year">
-                  <option value="2027">2027</option>
-                  <option value="2028">2028</option>
-                  <option value="2029">2029</option>
-                  <option value="2030">2030</option>
-                  <option value="2031">2031</option>
-                  <option value="2032">2032</option>
-                  <option value="2033">2033</option>
-                  <option value="2034">2034</option>
-                  <option value="2035">2035</option>
-                  <option value="2036">2036</option>
-                  <option value="2037">2037</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="review-summary">
-              <div class="review-stat">
-                <span class="review-stat-label">TOTAL INTENTIONS</span>
-                <strong id="review-total">0</strong>
-              </div>
-
-              <div class="review-stat">
-                <span class="review-stat-label">COMPLETED</span>
-                <strong id="review-completed">0</strong>
-              </div>
-
-              <div class="review-stat">
-                <span class="review-stat-label">PENDING</span>
-                <strong id="review-pending">0</strong>
-              </div>
-            </div>
-
-            <div class="review-progress">
-              <div class="review-progress-heading">
-                <span>Completion Rate</span>
-                <strong id="review-completion-rate">0%</strong>
-              </div>
-
-              <div class="review-progress-track">
-                <div id="review-progress-fill"></div>
-              </div>
-            </div>
-
-            <div class="review-pending-section">
-              <h4 class="review-pending-title">
-                <span class="still-blue">Still to complete.</span>
-                <span class="still-orange">Still you biko.</span>
-              </h4>
-
-              <div id="review-task-list" class="review-task-list">
-                <p class="review-empty">
-                  No pending intentions in this review period.
-                </p>
-              </div>
-            </div>
-
-            <p class="review-caption" id="review-caption">
-              Your progress will appear here.
+        <section class="dashboard-planning-section">
+          <div class="dashboard-section-heading">
+            <span>YOUR NEXT CHAPTER</span>
+            <h2>Planning &amp; Reflection</h2>
+            <p>
+              Review your journey, recognize your progress, and decide where
+              your energy goes next.
             </p>
           </div>
 
-          <!-- GROWTH FOCUS -->
-          <div class="dashboard-panel" id="growth-focus">
-            <div class="panel-heading">
-              <div>
-                <h3>Your Growth Focus</h3>
-                <p class="panel-subtitle">
-                  What you're building at this stage of your life
-                </p>
-              </div>
-            </div>
-
-            <div class="growth-building">
-              <label for="growth-building-input">WHAT I'M BUILDING</label>
-
-              <textarea
-                id="growth-building-input"
-                rows="4"
-                placeholder="Describe what you're currently building, developing, or working towards..."
-              ></textarea>
-
-              <button type="button" id="save-growth-focus">Save Focus</button>
-            </div>
-
-            <div class="growth-priority">
-              <div class="priority-heading">
-                <span class="priority-marker">Q1</span>
+          <div class="dashboard-lower">
+            <!-- PROGRESS REVIEW -->
+            <div class="dashboard-panel" id="upcoming-plans">
+              <div class="panel-heading">
                 <div>
-                  <h4>Immediate Priority</h4>
-                  <p>Urgent &amp; Important</p>
+                  <h3>Upcoming Intentions</h3>
+                  <p class="panel-subtitle">
+                    Review your progress and reflect on what you've accomplished
+                  </p>
                 </div>
               </div>
 
-              <label for="growth-priority-input"
-                >UNEXPECTED TASK / PRIORITY</label
-              >
+              <div class="review-controls">
+                <div class="review-field">
+                  <label for="review-period">REVIEW PERIOD</label>
+                  <select id="review-period">
+                    <option value="3">Last 3 Months</option>
+                    <option value="6">Last 6 Months</option>
+                    <option value="12">Last 12 Months</option>
+                  </select>
+                </div>
 
-              <input
-                type="text"
-                id="growth-priority-input"
-                placeholder="What needs your immediate attention?"
-              />
+                <div class="review-field">
+                  <label for="review-month">ENDING MONTH</label>
+                  <select id="review-month">
+                    <option value="January">January</option>
+                    <option value="February">February</option>
+                    <option value="March">March</option>
+                    <option value="April">April</option>
+                    <option value="May">May</option>
+                    <option value="June">June</option>
+                    <option value="July">July</option>
+                    <option value="August">August</option>
+                    <option value="September">September</option>
+                    <option value="October">October</option>
+                    <option value="November">November</option>
+                    <option value="December">December</option>
+                  </select>
+                </div>
 
-              <button type="button" id="save-growth-priority">
-                Save Priority
-              </button>
+                <div class="review-field">
+                  <label for="review-year">YEAR</label>
+                  <select id="review-year">
+                    <option value="2027">2027</option>
+                    <option value="2028">2028</option>
+                    <option value="2029">2029</option>
+                    <option value="2030">2030</option>
+                    <option value="2031">2031</option>
+                    <option value="2032">2032</option>
+                    <option value="2033">2033</option>
+                    <option value="2034">2034</option>
+                    <option value="2035">2035</option>
+                    <option value="2036">2036</option>
+                    <option value="2037">2037</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="review-summary">
+                <div class="review-stat">
+                  <span class="review-stat-label">TOTAL INTENTIONS</span>
+                  <strong id="review-total">0</strong>
+                </div>
+
+                <div class="review-stat">
+                  <span class="review-stat-label">COMPLETED</span>
+                  <strong id="review-completed">0</strong>
+                </div>
+
+                <div class="review-stat">
+                  <span class="review-stat-label">PENDING</span>
+                  <strong id="review-pending">0</strong>
+                </div>
+              </div>
+
+              <div class="review-progress">
+                <div class="review-progress-heading">
+                  <span>Completion Rate</span>
+                  <strong id="review-completion-rate">0%</strong>
+                </div>
+
+                <div class="review-progress-track">
+                  <div id="review-progress-fill"></div>
+                </div>
+              </div>
+
+              <div class="review-pending-section">
+                <h4 class="review-pending-title">
+                  <span class="still-blue">Still to complete.</span>
+                  <span class="still-orange">Still you biko.</span>
+                </h4>
+
+                <div id="review-task-list" class="review-task-list">
+                  <p class="review-empty">
+                    No pending intentions in this review period.
+                  </p>
+                </div>
+              </div>
+
+              <p class="review-caption" id="review-caption">
+                Your progress will appear here.
+              </p>
             </div>
 
-            <p class="growth-framework-note">
-              Generate. Reinvest. Optimize. Widen Your Impact. Transform.
-              Harvest.
-            </p>
+            <!-- GROWTH FOCUS -->
+            <div class="dashboard-panel" id="growth-focus">
+              <div class="panel-heading">
+                <div>
+                  <h3>Your Growth Focus</h3>
+                  <p class="panel-subtitle">
+                    What you're building at this stage of your life
+                  </p>
+                </div>
+              </div>
+
+              <div class="growth-building">
+                <label for="growth-building-input">WHAT I'M BUILDING</label>
+
+                <textarea
+                  id="growth-building-input"
+                  rows="4"
+                  placeholder="Describe what you're currently building, developing, or working towards..."
+                ></textarea>
+
+                <button type="button" id="save-growth-focus">Save Focus</button>
+              </div>
+
+              <div class="growth-priority">
+                <div class="priority-heading">
+                  <span class="priority-marker">Q1</span>
+                  <div>
+                    <h4>Immediate Priority</h4>
+                    <p>Urgent &amp; Important</p>
+                  </div>
+                </div>
+
+                <label for="growth-priority-input"
+                  >UNEXPECTED TASK / PRIORITY</label
+                >
+
+                <input
+                  type="text"
+                  id="growth-priority-input"
+                  placeholder="What needs your immediate attention?"
+                />
+
+                <button type="button" id="save-growth-priority">
+                  Save Priority
+                </button>
+              </div>
+
+              <p class="growth-framework-note">
+                Generate. Reinvest. Optimize. Widen Your Impact. Transform.
+                Harvest.
+              </p>
+            </div>
           </div>
-        </div>
+        </section>
       </section>
 
       <section id="planner-view" class="app-view">
@@ -5663,21 +5815,21 @@ Health & Wellbeing</textarea
         ];
 
         months.forEach((month) => {
-          // Ensure every month has a valid data structure
           ensureYear(selectedYear);
 
           const data = plannerData[selectedYear][month];
 
-          // Create the monthly table row
           const row = document.createElement("tr");
 
-          // Month
+          // MONTH
           const monthCell = document.createElement("td");
+          monthCell.className = "planner-month-cell";
           monthCell.textContent = month;
           row.appendChild(monthCell);
 
-          // Theme
+          // THEME
           const themeCell = document.createElement("td");
+          themeCell.className = "planner-theme-cell";
           themeCell.contentEditable = "true";
           themeCell.textContent = data.theme || "";
           themeCell.style.cursor = "text";
@@ -5689,73 +5841,112 @@ Health & Wellbeing</textarea
 
           row.appendChild(themeCell);
 
-          // Category columns
+          // CATEGORY COLUMNS
           categories.forEach((category) => {
             const cell = document.createElement("td");
+            cell.className = "planner-category-cell";
 
             const categoryTasks = data.tasks.filter(
-              (task) => task.category === category,
+              (task) => task.category === category && !task.completed,
             );
 
-            categoryTasks.forEach((task) => {
+            const visibleTasks = categoryTasks.slice(0, 3);
+            const remainingTasks = categoryTasks.slice(3);
+
+            function createTaskItem(task) {
               const taskRow = document.createElement("div");
+              taskRow.className = "planner-date-item";
 
-              taskRow.style.display = "flex";
-              taskRow.style.alignItems = "center";
-              taskRow.style.justifyContent = "flex-start";
-              taskRow.style.alignItems = "center";
-              taskRow.style.gap = "8px";
-              taskRow.style.marginBottom = "6px";
-              taskRow.style.textAlign = "left";
+              // COMPLETION DOT
+              const dot = document.createElement("button");
+              dot.type = "button";
+              dot.className = "planner-task-dot";
 
-              // Completion checkbox
-              const checkbox = document.createElement("input");
-              checkbox.type = "checkbox";
-              checkbox.checked = task.completed;
-              checkbox.style.cursor = "pointer";
-              checkbox.style.flexShrink = "0";
-              checkbox.style.width = "15px";
-              checkbox.style.height = "15px";
-              checkbox.style.accentColor = "#0284c7";
+              dot.classList.toggle("completed", task.completed);
 
-              checkbox.addEventListener("change", () => {
-                task.completed = checkbox.checked;
+              dot.setAttribute(
+                "aria-label",
+                task.completed
+                  ? "Mark intention as pending"
+                  : "Mark intention as completed",
+              );
+
+              dot.setAttribute("aria-pressed", String(!!task.completed));
+
+              dot.addEventListener("click", () => {
+                task.completed = !task.completed;
+
                 savePlanner();
                 renderTable();
                 renderDashboard();
               });
 
-              // Task title
-              const taskLink = document.createElement("span");
-              taskLink.className = "task-link";
-              taskLink.style.textAlign = "left";
-              taskLink.style.flex = "1";
+              // DATE
+              const dateButton = document.createElement("button");
+              dateButton.type = "button";
+              dateButton.className = "planner-task-date";
 
               const displayDate = task.date
                 ? new Date(task.date + "T00:00:00").toLocaleDateString(
                     "en-GB",
                     {
-                      day: "numeric",
+                      day: "2-digit",
                       month: "short",
                     },
-                  ) + " - "
-                : "";
+                  )
+                : "No date";
 
-              taskLink.textContent = displayDate + task.title;
-              taskLink.addEventListener("click", () => {
+              dateButton.textContent = displayDate;
+              dateButton.title = task.title;
+
+              if (task.completed) {
+                dateButton.classList.add("completed");
+              }
+
+              dateButton.addEventListener("click", () => {
                 openEditModal(month, task.id);
               });
 
-              if (task.completed) {
-                taskLink.style.textDecoration = "line-through";
-                taskLink.style.opacity = "0.5";
-              }
+              taskRow.appendChild(dot);
+              taskRow.appendChild(dateButton);
 
-              taskRow.appendChild(checkbox);
-              taskRow.appendChild(taskLink);
+              return taskRow;
+            }
 
-              cell.appendChild(taskRow);
+            // FIRST THREE INTENTIONS
+            visibleTasks.forEach((task) => {
+              cell.appendChild(createTaskItem(task));
             });
+
+            // ADDITIONAL INTENTIONS
+            if (remainingTasks.length > 0) {
+              const extraContainer = document.createElement("div");
+              extraContainer.className = "planner-extra-tasks";
+              extraContainer.hidden = true;
+
+              remainingTasks.forEach((task) => {
+                extraContainer.appendChild(createTaskItem(task));
+              });
+
+              const moreButton = document.createElement("button");
+              moreButton.type = "button";
+              moreButton.className = "planner-more-button";
+
+              moreButton.textContent = `+ ${remainingTasks.length} more`;
+
+              moreButton.addEventListener("click", () => {
+                const isExpanded = !extraContainer.hidden;
+
+                extraContainer.hidden = isExpanded;
+
+                moreButton.textContent = isExpanded
+                  ? `+ ${remainingTasks.length} more`
+                  : "Show less";
+              });
+
+              cell.appendChild(extraContainer);
+              cell.appendChild(moreButton);
+            }
 
             row.appendChild(cell);
           });
@@ -5786,9 +5977,14 @@ Health & Wellbeing</textarea
 
         const menu = document.createElement("div");
         menu.className = "category-picker-menu";
+        menu.setAttribute("role", "listbox");
 
         const arrow = document.createElement("span");
         arrow.textContent = "⌄";
+
+        function getOptions() {
+          return Array.from(menu.querySelectorAll(".category-picker-option"));
+        }
 
         function updateDisplay() {
           const selected = categories.find(
@@ -5803,26 +5999,58 @@ Health & Wellbeing</textarea
           );
           trigger.appendChild(arrow);
 
-          menu.querySelectorAll(".category-picker-option").forEach((option) => {
-            option.classList.toggle(
-              "selected",
-              option.dataset.value === select.value,
-            );
+          getOptions().forEach((option) => {
+            const isSelected = option.dataset.value === select.value;
+
+            option.classList.toggle("selected", isSelected);
+            option.setAttribute("aria-selected", String(isSelected));
           });
+        }
+
+        function closePicker(returnFocus = false) {
+          picker.classList.remove("is-open");
+          trigger.setAttribute("aria-expanded", "false");
+
+          if (returnFocus) {
+            trigger.focus();
+          }
+        }
+
+        function openPicker() {
+          picker.classList.add("is-open");
+          trigger.setAttribute("aria-expanded", "true");
+
+          const options = getOptions();
+
+          const selectedIndex = options.findIndex(
+            (option) => option.dataset.value === select.value,
+          );
+
+          const initialIndex = selectedIndex >= 0 ? selectedIndex : 0;
+
+          options[initialIndex].focus();
+        }
+
+        function selectCategory(option) {
+          select.value = option.dataset.value;
+
+          updateDisplay();
+          closePicker(true);
         }
 
         categories.forEach((category) => {
           const option = document.createElement("button");
+
           option.type = "button";
           option.className = "category-picker-option";
           option.textContent = category.label;
           option.dataset.value = category.value;
 
+          option.setAttribute("role", "option");
+          option.setAttribute("aria-selected", "false");
+
           option.addEventListener("click", () => {
-            select.value = category.value;
-            updateDisplay();
-            picker.classList.remove("is-open");
-            trigger.setAttribute("aria-expanded", "false");
+            selectCategory(option);
           });
 
           menu.appendChild(option);
@@ -5832,8 +6060,48 @@ Health & Wellbeing</textarea
         trigger.setAttribute("aria-expanded", "false");
 
         trigger.addEventListener("click", () => {
-          const isOpen = picker.classList.toggle("is-open");
-          trigger.setAttribute("aria-expanded", String(isOpen));
+          if (picker.classList.contains("is-open")) {
+            closePicker();
+          } else {
+            openPicker();
+          }
+        });
+
+        trigger.addEventListener("keydown", (event) => {
+          if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+            event.preventDefault();
+            event.stopPropagation();
+            openPicker();
+          }
+        });
+
+        menu.addEventListener("keydown", (event) => {
+          const options = getOptions();
+          const currentIndex = options.indexOf(document.activeElement);
+
+          let nextIndex = currentIndex;
+
+          if (event.key === "ArrowDown") {
+            nextIndex = Math.min(currentIndex + 1, options.length - 1);
+          } else if (event.key === "ArrowUp") {
+            nextIndex = Math.max(currentIndex - 1, 0);
+          } else if (event.key === "Home") {
+            nextIndex = 0;
+          } else if (event.key === "End") {
+            nextIndex = options.length - 1;
+          } else if (event.key === "Escape") {
+            event.preventDefault();
+            event.stopPropagation();
+            closePicker(true);
+            return;
+          } else {
+            return;
+          }
+
+          event.preventDefault();
+          event.stopPropagation();
+
+          options[nextIndex].focus();
         });
 
         picker.appendChild(trigger);
