@@ -3334,6 +3334,189 @@
           font-size: 9px;
         }
       }
+
+      /* =================================
+   STARS — FLOATING THREE-DOT BUTTON
+================================= */
+
+      .stars-menu-wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+      }
+
+      .stars-menu-trigger {
+        width: 42px;
+        height: 42px;
+        min-width: 42px;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        border: 1px solid #e8deca;
+        border-radius: 50%;
+
+        background: #fffefa;
+        color: #9a7048;
+
+        font-family: "Inter", sans-serif;
+        font-size: 23px;
+        font-weight: 600;
+        line-height: 1;
+
+        cursor: pointer;
+
+        box-shadow:
+          0 3px 7px rgba(55, 48, 38, 0.1),
+          0 7px 16px rgba(55, 48, 38, 0.08);
+
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease,
+          background 0.2s ease;
+      }
+
+      .stars-menu-trigger:hover {
+        background: #f8f3e7;
+        transform: translateY(-2px);
+
+        box-shadow:
+          0 5px 10px rgba(55, 48, 38, 0.12),
+          0 10px 20px rgba(55, 48, 38, 0.1);
+      }
+
+      .stars-menu-trigger:active {
+        transform: translateY(0);
+        box-shadow: 0 2px 5px rgba(55, 48, 38, 0.1);
+      }
+
+      .stars-menu-trigger:focus-visible {
+        outline: 2px solid #c9a77e;
+        outline-offset: 3px;
+      }
+      /* =================================
+   STARS — ACTION DROPDOWN MENU
+================================= */
+
+      .stars-menu-wrapper {
+        position: relative;
+      }
+
+      .stars-action-menu {
+        position: absolute;
+        top: calc(100% + 10px);
+        right: 0;
+        z-index: 200;
+
+        width: 205px;
+        padding: 8px;
+
+        background: #fffefa;
+        border: 1px solid #e9e3d9;
+        border-radius: 12px;
+
+        box-shadow:
+          0 8px 20px rgba(55, 48, 38, 0.1),
+          0 16px 35px rgba(55, 48, 38, 0.08);
+
+        animation: starsMenuAppear 0.18s ease;
+      }
+
+      .stars-action-menu[hidden] {
+        display: none !important;
+      }
+
+      @keyframes starsMenuAppear {
+        from {
+          opacity: 0;
+          transform: translateY(-5px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .stars-menu-item {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        padding: 11px 10px;
+
+        border: none;
+        border-radius: 7px;
+        background: transparent;
+
+        color: #5e6268;
+        font-family: "Inter", sans-serif;
+        font-size: 12px;
+        font-weight: 500;
+        text-align: left;
+
+        cursor: pointer;
+        transition:
+          background 0.2s ease,
+          color 0.2s ease;
+      }
+
+      .stars-menu-item:hover {
+        background: #f8f3e7;
+        color: #9a7048;
+      }
+
+      .stars-menu-icon {
+        width: 18px;
+        color: #a98153;
+        font-size: 16px;
+        text-align: center;
+      }
+
+      .stars-menu-arrow {
+        margin-left: auto;
+        color: #a49a8b;
+        font-size: 19px;
+      }
+
+      .stars-edit-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .stars-edit-actions button[hidden],
+      .stars-menu-item[hidden] {
+        display: none !important;
+      }
+
+      /* Highlight controls inside the dropdown */
+
+      .stars-action-menu .stars-highlight-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+
+        margin-top: 5px;
+        padding: 10px 5px 5px;
+
+        border: none;
+        border-top: 1px solid #e9e3d9;
+        border-radius: 0;
+      }
+
+      .stars-action-menu .stars-highlight-toolbar > span {
+        width: 100%;
+        margin: 0 0 3px;
+      }
+
+      .stars-action-menu .stars-highlight-button {
+        flex: 1;
+        padding: 7px 5px;
+        font-size: 8px;
+      }
       /* Stars — remove introductory banner */
       .stars-hero {
         display: none !important;
@@ -4237,67 +4420,101 @@ Health & Wellbeing</textarea
               </button>
 
               <div class="stars-toolbar-actions">
-                <button
-                  type="button"
-                  class="stars-tool-button"
-                  id="starsDocEditButton"
-                >
-                  EDIT
-                </button>
-
-                <button
-                  type="button"
-                  class="stars-tool-button"
-                  id="starsDocSaveButton"
-                  hidden
-                >
-                  SAVE
-                </button>
-
-                <button
-                  type="button"
-                  class="stars-tool-button"
-                  id="starsDocCancelButton"
-                  hidden
-                >
-                  CANCEL
-                </button>
-
-                <div
-                  class="stars-highlight-toolbar"
-                  id="starsHighlightToolbar"
-                  hidden
-                >
-                  <span>HIGHLIGHT</span>
-
+                <!-- THREE-DOT MENU -->
+                <div class="stars-menu-wrapper">
                   <button
                     type="button"
-                    class="stars-highlight-button stars-highlight-blue"
-                    id="starsBlueHighlight"
-                    title="Blue highlight"
-                    aria-label="Blue highlight"
+                    class="stars-menu-trigger"
+                    id="starsMenuToggle"
+                    aria-label="Open document actions"
+                    aria-expanded="false"
+                    aria-controls="starsActionMenu"
                   >
-                    BLUE
+                    ···
                   </button>
 
-                  <button
-                    type="button"
-                    class="stars-highlight-button stars-highlight-orange"
-                    id="starsOrangeHighlight"
-                    title="Orange highlight"
-                    aria-label="Orange highlight"
-                  >
-                    ORANGE
-                  </button>
-                  <button
-                    type="button"
-                    class="stars-highlight-button stars-highlight-remove"
-                    id="starsRemoveHighlight"
-                    title="Remove highlight from selected text"
-                    aria-label="Remove highlight"
-                  >
-                    REMOVE
-                  </button>
+                  <!-- FLOATING ACTION MENU -->
+                  <div class="stars-action-menu" id="starsActionMenu" hidden>
+                    <button
+                      type="button"
+                      class="stars-menu-item"
+                      id="starsDocEditButton"
+                    >
+                      <span class="stars-menu-icon">✎</span>
+                      <span>Edit Entry</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      class="stars-menu-item"
+                      id="starsHighlightMenuButton"
+                      aria-expanded="false"
+                    >
+                      <span class="stars-menu-icon">✧</span>
+                      <span>Highlight</span>
+                      <span class="stars-menu-arrow">›</span>
+                    </button>
+
+                    <!-- EXISTING HIGHLIGHT CONTROLS -->
+                    <div
+                      class="stars-highlight-toolbar"
+                      id="starsHighlightToolbar"
+                      hidden
+                    >
+                      <span>HIGHLIGHT</span>
+
+                      <button
+                        type="button"
+                        class="stars-highlight-button stars-highlight-blue"
+                        id="starsBlueHighlight"
+                        title="Blue highlight"
+                        aria-label="Blue highlight"
+                      >
+                        BLUE
+                      </button>
+
+                      <button
+                        type="button"
+                        class="stars-highlight-button stars-highlight-orange"
+                        id="starsOrangeHighlight"
+                        title="Orange highlight"
+                        aria-label="Orange highlight"
+                      >
+                        ORANGE
+                      </button>
+
+                      <button
+                        type="button"
+                        class="stars-highlight-button stars-highlight-remove"
+                        id="starsRemoveHighlight"
+                        title="Remove highlight from selected text"
+                        aria-label="Remove highlight"
+                      >
+                        REMOVE
+                      </button>
+                    </div>
+
+                    <!-- EXISTING SAVE AND CANCEL ACTIONS -->
+                    <div class="stars-edit-actions">
+                      <button
+                        type="button"
+                        class="stars-menu-item stars-save-item"
+                        id="starsDocSaveButton"
+                        hidden
+                      >
+                        SAVE
+                      </button>
+
+                      <button
+                        type="button"
+                        class="stars-menu-item stars-cancel-item"
+                        id="starsDocCancelButton"
+                        hidden
+                      >
+                        CANCEL
+                      </button>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -7336,7 +7553,17 @@ Health & Wellbeing</textarea
         document.getElementById("starsDocEditButton").hidden = false;
         document.getElementById("starsDocSaveButton").hidden = true;
         document.getElementById("starsDocCancelButton").hidden = true;
-        document.getElementById("starsHighlightToolbar").hidden = false;
+
+        document.getElementById("starsActionMenu").hidden = true;
+        document.getElementById("starsHighlightToolbar").hidden = true;
+
+        document
+          .getElementById("starsMenuToggle")
+          .setAttribute("aria-expanded", "false");
+
+        document
+          .getElementById("starsHighlightMenuButton")
+          .setAttribute("aria-expanded", "false");
 
         if (!record) {
           alert("This saved document could not be found.");
@@ -7638,7 +7865,7 @@ Health & Wellbeing</textarea
         document.getElementById("starsDocSaveButton").hidden = false;
         document.getElementById("starsDocCancelButton").hidden = false;
 
-        document.getElementById("starsHighlightToolbar").hidden = false;
+        document.getElementById("starsHighlightToolbar").hidden = true;
 
         document.getElementById("starsDocSaveStatus").textContent =
           "Editing your saved document.";
@@ -7981,6 +8208,78 @@ Health & Wellbeing</textarea
       document
         .getElementById("starsRemoveHighlight")
         .addEventListener("click", removeStarsHighlight);
+
+      /* =================================
+   STARS — THREE-DOT MENU
+================================= */
+
+      const starsMenuToggle = document.getElementById("starsMenuToggle");
+
+      const starsActionMenu = document.getElementById("starsActionMenu");
+
+      const starsMenuWrapper = document.querySelector(".stars-menu-wrapper");
+
+      const starsHighlightMenuButton = document.getElementById(
+        "starsHighlightMenuButton",
+      );
+
+      const starsHighlightToolbar = document.getElementById(
+        "starsHighlightToolbar",
+      );
+
+      /* Open and close the action menu */
+
+      starsMenuToggle.addEventListener("click", (event) => {
+        event.stopPropagation();
+
+        const isOpening = starsActionMenu.hidden;
+
+        starsActionMenu.hidden = !isOpening;
+
+        starsMenuToggle.setAttribute("aria-expanded", String(isOpening));
+      });
+
+      /* Reveal or hide the highlight controls */
+
+      starsHighlightMenuButton.addEventListener("click", () => {
+        const isOpening = starsHighlightToolbar.hidden;
+
+        starsHighlightToolbar.hidden = !isOpening;
+
+        starsHighlightMenuButton.setAttribute(
+          "aria-expanded",
+          String(isOpening),
+        );
+      });
+
+      /* Close the menu when clicking outside */
+
+      document.addEventListener("click", (event) => {
+        if (starsMenuWrapper && !starsMenuWrapper.contains(event.target)) {
+          starsActionMenu.hidden = true;
+
+          starsMenuToggle.setAttribute("aria-expanded", "false");
+
+          starsHighlightToolbar.hidden = true;
+
+          starsHighlightMenuButton.setAttribute("aria-expanded", "false");
+        }
+      });
+
+      /* Close the menu with Escape */
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !starsActionMenu.hidden) {
+          starsActionMenu.hidden = true;
+          starsHighlightToolbar.hidden = true;
+
+          starsMenuToggle.setAttribute("aria-expanded", "false");
+
+          starsHighlightMenuButton.setAttribute("aria-expanded", "false");
+
+          starsMenuToggle.focus();
+        }
+      });
 
       function showGrowthArchive(type) {
         const archiveCover = document.getElementById("gwArchiveCover");
