@@ -3273,25 +3273,24 @@
         box-shadow: 0 4px 14px rgba(55, 48, 38, 0.07);
       }
 
-      .stars-back-button,
-      .stars-tool-button {
-        border: 1px solid #e5dfd5;
-        border-radius: 8px;
-        background: #fffefa;
-        color: #5e6268;
-        padding: 10px 15px;
-        font-family: "Inter", sans-serif;
-        font-size: 10px;
-        font-weight: 700;
-        letter-spacing: 0.7px;
-        cursor: pointer;
-        transition: all 0.2s ease;
+      #stars-view .stars-back-button {
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+        min-height: 36px;
+        padding: 0;
+        border: none;
+        border-radius: 50%;
+        background: transparent;
+        color: #8b8172;
+        box-shadow: none;
+        font-size: 20px;
+        font-weight: 400;
       }
 
-      .stars-back-button:hover,
-      .stars-tool-button:hover {
-        border-color: #c9a77e;
-        color: #9a7048;
+      #stars-view .stars-back-button:hover {
+        background: #f1eadd;
+        color: #51483d;
       }
 
       .stars-toolbar-actions {
@@ -4016,6 +4015,107 @@
           font-size: 21px;
         }
       }
+
+      /* =========================================
+   GROWTH STARS — REFINED JOURNAL DESIGN
+   ========================================= */
+
+      /* Wider document area */
+      #stars-view .stars-document-view {
+        max-width: 1100px;
+        padding: 20px 16px 50px;
+        margin: 0 auto;
+      }
+
+      /* Remove the long rectangular toolbar appearance */
+      #stars-view .stars-document-toolbar {
+        position: sticky;
+        top: 145px;
+        z-index: 100;
+        max-width: 960px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 0 8px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: transparent;
+        border: none;
+        box-shadow: none;
+      }
+      /* Minimal arrow and menu controls */
+      #stars-view .stars-back-button,
+      #stars-view .stars-tool-button {
+        width: 32px;
+        height: 32px;
+        min-width: 32px;
+        min-height: 32px;
+        padding: 0;
+        border: none;
+        border-radius: 8px;
+        background: transparent;
+        color: #8d8272;
+        box-shadow: none;
+        font-size: 19px;
+        font-weight: 400;
+        transition:
+          background 0.2s ease,
+          color 0.2s ease;
+      }
+
+      #stars-view .stars-back-button:hover,
+      #stars-view .stars-tool-button:hover {
+        background: rgba(225, 215, 197, 0.35);
+        color: #51483d;
+        box-shadow: none;
+      }
+
+      /* Wider, softer journal paper */
+      #stars-view .stars-document-paper {
+        max-width: 960px;
+        width: 100%;
+        background: #fbf8f1;
+        border-color: #ebe3d4;
+        padding: 50px 85px;
+      }
+
+      /* Refined journal typography */
+      #stars-view .stars-document-header h2 {
+        font-size: 30px;
+      }
+
+      #stars-view .stars-document-content {
+        font-size: 14.5px;
+        line-height: 1.85;
+      }
+
+      #stars-view .stars-document-content h3 {
+        font-size: 20px;
+      }
+
+      /* Mobile adjustments */
+      @media (max-width: 700px) {
+        #stars-view .stars-document-view {
+          padding: 12px 10px 30px;
+        }
+
+        #stars-view .stars-document-toolbar {
+          top: 75px;
+        }
+
+        #stars-view .stars-document-paper {
+          padding: 35px 25px;
+          min-height: 650px;
+        }
+
+        #stars-view .stars-document-header h2 {
+          font-size: 25px;
+        }
+
+        #stars-view .stars-document-content {
+          font-size: 14px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -4568,7 +4668,7 @@ Health & Wellbeing</textarea
                 class="stars-back-button"
                 id="starsBackToCollection"
               >
-                ← BACK TO COLLECTION
+                ←
               </button>
 
               <div class="stars-toolbar-actions">
