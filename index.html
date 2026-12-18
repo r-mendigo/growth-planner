@@ -4017,6 +4017,190 @@
       }
 
       /* =========================================
+   YEARLY ARCHIVE — INTENTION LIST MODAL
+========================================= */
+
+      .archive-list-modal-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 2100;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 18px;
+        background: rgba(15, 23, 42, 0.58);
+        backdrop-filter: blur(5px);
+        -webkit-backdrop-filter: blur(5px);
+      }
+
+      .archive-list-modal-overlay.is-open {
+        display: flex;
+      }
+
+      .archive-list-modal-panel {
+        width: 100%;
+        max-width: 440px;
+        max-height: min(78vh, 620px);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        border: 1px solid #e2e8f0;
+        border-radius: 18px;
+        background: #fffefa;
+        box-shadow: 0 22px 60px rgba(15, 23, 42, 0.22);
+        animation: archiveListModalIn 0.2s ease;
+      }
+
+      @keyframes archiveListModalIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px) scale(0.985);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      .archive-list-modal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 19px 21px 15px;
+        border-bottom: 1px solid #edf0f2;
+      }
+
+      .archive-list-modal-heading {
+        min-width: 0;
+      }
+
+      .archive-list-modal-kicker {
+        display: block;
+        margin-bottom: 5px;
+        color: #8a9aab;
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+      }
+
+      .archive-list-modal-heading h2 {
+        margin: 0;
+        color: #26384a;
+        font-family: "Playfair Display", serif;
+        font-size: 22px;
+        font-weight: 600;
+      }
+
+      .archive-list-modal-count {
+        margin-top: 4px;
+        color: #8492a1;
+        font-size: 11px;
+      }
+
+      .archive-list-modal-close {
+        width: 32px;
+        height: 32px;
+        flex-shrink: 0;
+        border: 1px solid #e5eaf0;
+        border-radius: 50%;
+        background: #f8fafc;
+        color: #64748b;
+        font-size: 20px;
+        line-height: 1;
+        cursor: pointer;
+        transition: 0.2s ease;
+      }
+
+      .archive-list-modal-close:hover {
+        background: #edf4f9;
+        color: #26384a;
+      }
+
+      .archive-list-modal-body {
+        padding: 9px 14px 15px;
+        overflow-y: auto;
+      }
+
+      .archive-list-items {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .archive-list-item {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 11px;
+        border: 1px solid transparent;
+        border-radius: 10px;
+        background: transparent;
+        color: #334155;
+        text-align: left;
+        cursor: pointer;
+        transition:
+          background 0.18s ease,
+          border-color 0.18s ease;
+      }
+
+      .archive-list-item:hover,
+      .archive-list-item:focus-visible {
+        border-color: #e3edf5;
+        background: #f5f9fc;
+        outline: none;
+      }
+
+      .archive-list-item-title {
+        min-width: 0;
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.45;
+        overflow-wrap: anywhere;
+      }
+
+      .archive-list-item-status {
+        flex-shrink: 0;
+        padding: 4px 8px;
+        border-radius: 20px;
+        background: #eef3f7;
+        color: #718096;
+        font-size: 9px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .archive-list-empty {
+        padding: 27px 12px;
+        color: #8996a5;
+        font-size: 12px;
+        line-height: 1.7;
+        text-align: center;
+      }
+
+      @media (max-width: 480px) {
+        .archive-list-modal-panel {
+          max-width: 100%;
+          max-height: 75vh;
+          border-radius: 16px;
+        }
+
+        .archive-list-modal-header {
+          padding: 17px 17px 13px;
+        }
+
+        .archive-list-modal-heading h2 {
+          font-size: 20px;
+        }
+
+        .archive-list-modal-body {
+          padding: 8px 10px 12px;
+        }
+      }
+
+      /* =========================================
    GROWTH STARS — REFINED JOURNAL DESIGN
    ========================================= */
 
@@ -4114,6 +4298,230 @@
 
         #stars-view .stars-document-content {
           font-size: 14px;
+        }
+      }
+
+      /* =====================================
+   YEARLY ARCHIVE
+===================================== */
+
+      #yearly-archive-view {
+        padding: 16px 24px 50px;
+        min-height: 70vh;
+      }
+
+      .yearly-archive-page {
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      /* MAIN BANNER */
+
+      .yearly-archive-header {
+        text-align: left;
+        padding: 4px 4px 2px;
+        margin: 0 0 16px;
+        background: none;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      .yearly-archive-eyebrow {
+        margin: 0 0 4px;
+        color: #52749e;
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 1.8px;
+      }
+
+      .yearly-archive-header h1 {
+        margin: 0;
+        color: #304d70;
+        font-family: "Playfair Display", serif;
+        font-size: 28px;
+        font-weight: 600;
+        line-height: 1.2;
+      }
+
+      .yearly-archive-header > p:last-child {
+        margin: 5px 0 0;
+        color: #60758d;
+        font-size: 12px;
+        line-height: 1.4;
+      }
+
+      /* YEAR SELECTOR */
+
+      /* COMPACT YEAR SELECTOR */
+
+      .yearly-archive-selector {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        max-width: 340px;
+        margin: 0 auto 24px;
+        padding: 11px 16px;
+        background: #ffffff;
+        border: 1px solid #e5ebf2;
+        border-radius: 13px;
+        box-shadow: 0 4px 14px rgba(50, 75, 105, 0.04);
+      }
+
+      .yearly-archive-selector label {
+        color: #304d70;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .yearly-archive-selector select {
+        min-width: 95px;
+        padding: 7px 10px;
+        color: #304d70;
+        background: #f4f7fb;
+        border: 1px solid #dce5ef;
+        border-radius: 8px;
+        font: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        outline: none;
+      }
+
+      .yearly-archive-selector select:focus {
+        border-color: #52749e;
+        box-shadow: 0 0 0 3px rgba(82, 116, 158, 0.12);
+      }
+
+      /* STARS SECTION */
+
+      /* COMPACT STARS SECTION */
+
+      .yearly-archive-stars {
+        margin-bottom: 20px;
+      }
+
+      .yearly-archive-section-heading {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+
+      .yearly-archive-section-heading span {
+        font-size: 19px;
+      }
+
+      .yearly-archive-section-heading h2 {
+        margin: 0;
+        color: #304d70;
+        font-family: "Playfair Display", serif;
+        font-size: 25px;
+        font-weight: 600;
+      }
+
+      /* COMPACT RECORD CARDS */
+
+      .yearly-archive-cards {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .yearly-archive-card {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+        min-height: 135px;
+        padding: 20px 22px;
+        background: #ffffff;
+        border: 1px solid #e5ebf2;
+        border-radius: 16px;
+        box-shadow: 0 4px 14px rgba(50, 75, 105, 0.04);
+        cursor: pointer;
+        font-family: inherit;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease,
+          border-color 0.2s ease;
+      }
+
+      .yearly-archive-card:hover {
+        transform: translateY(-3px);
+        border-color: #cbd9e8;
+        box-shadow: 0 9px 20px rgba(50, 75, 105, 0.08);
+      }
+
+      .yearly-archive-card:focus-visible {
+        outline: 3px solid #d98b4b;
+        outline-offset: 3px;
+      }
+
+      .yearly-archive-card strong {
+        margin-bottom: 8px;
+        color: #d98b4b;
+        font-family: "Playfair Display", serif;
+        font-size: 34px;
+        font-weight: 600;
+        line-height: 1;
+      }
+
+      .yearly-archive-card h3 {
+        margin: 0 0 7px;
+        color: #304d70;
+        font-size: 15px;
+        font-weight: 700;
+      }
+
+      .yearly-archive-card > span {
+        margin-top: auto;
+        color: #718096;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.2px;
+      }
+
+      /* MOBILE */
+
+      @media (max-width: 600px) {
+        #yearly-archive-view {
+          padding: 14px 14px 50px;
+        }
+
+        .yearly-archive-header {
+          padding: 4px 2px 2px;
+          margin-bottom: 16px;
+        }
+
+        .yearly-archive-eyebrow {
+          font-size: 9px;
+          letter-spacing: 1.8px;
+        }
+
+        .yearly-archive-header > p:last-child {
+          font-size: 13px;
+        }
+
+        .yearly-archive-selector {
+          padding: 10px 13px;
+          margin-bottom: 20px;
+        }
+
+        .yearly-archive-section-heading h2 {
+          font-size: 23px;
+        }
+
+        .yearly-archive-cards {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+
+        .yearly-archive-card {
+          min-height: 120px;
+          padding: 18px 20px;
         }
       }
     </style>
@@ -4460,6 +4868,68 @@ Health & Wellbeing</textarea
           </thead>
           <tbody id="planner-body"></tbody>
         </table>
+      </section>
+
+      <!-- YEARLY ARCHIVE PAGE -->
+      <section id="yearly-archive-view" class="app-view">
+        <div class="yearly-archive-page">
+          <!-- PAGE HEADER -->
+          <header class="yearly-archive-header">
+            <p class="yearly-archive-eyebrow">YOUR JOURNEY THROUGH THE YEARS</p>
+            <h1>📚 Yearly Archive</h1>
+            <p>Every plan. Every intention. Every step forward.</p>
+          </header>
+
+          <!-- YEAR SELECTOR -->
+          <section class="yearly-archive-selector">
+            <label for="archiveYearSelect">Select Year</label>
+            <select id="archiveYearSelect">
+              <option value="2027">2027</option>
+              <option value="2028">2028</option>
+              <option value="2029">2029</option>
+              <option value="2030">2030</option>
+              <option value="2031">2031</option>
+              <option value="2032">2032</option>
+              <option value="2033">2033</option>
+              <option value="2034">2034</option>
+              <option value="2035">2035</option>
+              <option value="2036">2036</option>
+              <option value="2037">2037</option>
+            </select>
+          </section>
+
+          <!-- YEARLY RECORDS -->
+          <section class="yearly-archive-stars">
+            <div class="yearly-archive-section-heading">
+              <span>✨</span>
+              <h2>Stars</h2>
+            </div>
+
+            <div class="yearly-archive-cards">
+              <!-- MAJOR PLANS -->
+              <button
+                type="button"
+                class="yearly-archive-card"
+                id="archiveMajorCard"
+              >
+                <strong id="archiveMajorCount">0</strong>
+                <h3>Major Plans</h3>
+                <span>Explore your yearly plans →</span>
+              </button>
+
+              <!-- DAILY GROWTH -->
+              <button
+                type="button"
+                class="yearly-archive-card"
+                id="archiveDailyCard"
+              >
+                <strong id="archiveDailyCount">0</strong>
+                <h3>Daily Growth</h3>
+                <span>Explore your daily growth →</span>
+              </button>
+            </div>
+          </section>
+        </div>
       </section>
 
       <!-- GROWTH FRAMEWORK PAGE -->
@@ -6546,9 +7016,10 @@ Health & Wellbeing</textarea
         { icon: "📊", label: "Dashboard" },
         { icon: "🗓️", label: "Planner" },
         { icon: "🌱", label: "GROWTH Framework" },
-        { icon: "✨", label: "Add Intention", action: "add" },
+        { icon: "📚", label: "Yearly Archive" },
         { icon: "✨", label: "Stars" },
-        { icon: "☁", label: "Backup & Restore", action: "backup" },
+        { icon: "✨", label: "Add Intention", action: "add" },
+        /*{ icon: "✨", label: "Personal Birth Chart" },*/
       ];
 
       navigationItems.forEach((item) => {
@@ -6578,11 +7049,24 @@ Health & Wellbeing</textarea
           });
         }
 
+        if (item.label === "Yearly Archive") {
+          button.addEventListener("click", () => {
+            showView("yearly-archive-view");
+            menuItems.classList.remove("is-open");
+            menuBtn.textContent = "☰";
+            menuBtn.setAttribute("aria-expanded", "false");
+          });
+        }
+
         if (item.label === "Stars") {
           button.addEventListener("click", () => {
+            showView("stars-view");
+            menuItems.classList.remove("is-open");
+            menuBtn.textContent = "☰";
+            menuBtn.setAttribute("aria-expanded", "false");
+
             renderStarsMajorPlans();
             renderStarsDailyGrowth();
-            showView("stars-view");
           });
         }
 
@@ -7886,6 +8370,231 @@ Health & Wellbeing</textarea
           intentionList.appendChild(card);
         });
       }
+
+      // ========================================
+      // YEARLY ARCHIVE — MAJOR & DAILY LIST MODAL
+      // ========================================
+
+      let activeArchiveListType = null;
+
+      function ensureArchiveListModal() {
+        let modal = document.getElementById("archiveListModal");
+
+        if (modal) return modal;
+
+        modal = document.createElement("div");
+        modal.id = "archiveListModal";
+        modal.className = "archive-list-modal-overlay";
+        modal.setAttribute("aria-hidden", "true");
+
+        modal.innerHTML = `
+    <section
+      class="archive-list-modal-panel"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="archiveListModalTitle"
+    >
+      <header class="archive-list-modal-header">
+        <div class="archive-list-modal-heading">
+          <span class="archive-list-modal-kicker">
+            GROWTH PLANNER · YEARLY ARCHIVE
+          </span>
+          <h2 id="archiveListModalTitle">Major Plans</h2>
+          <div
+            class="archive-list-modal-count"
+            id="archiveListModalCount"
+          ></div>
+        </div>
+
+        <button
+          type="button"
+          class="archive-list-modal-close"
+          id="archiveListModalClose"
+          aria-label="Close intention list"
+        >&times;</button>
+      </header>
+
+      <div class="archive-list-modal-body">
+        <div
+          class="archive-list-items"
+          id="archiveListModalItems"
+        ></div>
+      </div>
+    </section>
+  `;
+
+        document.body.appendChild(modal);
+
+        modal
+          .querySelector("#archiveListModalClose")
+          .addEventListener("click", closeArchiveListModal);
+
+        modal.addEventListener("click", (event) => {
+          if (event.target === modal) {
+            closeArchiveListModal();
+          }
+        });
+
+        modal
+          .querySelector("#archiveListModalItems")
+          .addEventListener("click", (event) => {
+            const itemButton = event.target.closest(".archive-list-item");
+
+            if (!itemButton) return;
+
+            const recordId = itemButton.dataset.recordId;
+            const recordType = activeArchiveListType;
+
+            if (!recordId || !recordType) return;
+
+            closeArchiveListModal();
+
+            showView("stars-view");
+
+            renderStarsMajorPlans();
+            renderStarsDailyGrowth();
+
+            openStarsDocument(recordType, recordId);
+          });
+
+        return modal;
+      }
+
+      function openArchiveListModal(type) {
+        const isMajor = type === "major";
+
+        const storageKey = isMajor
+          ? "growthWorkspaceData"
+          : "growthDailyIntentionsData";
+
+        const countElement = document.getElementById(
+          isMajor ? "archiveMajorCount" : "archiveDailyCount",
+        );
+
+        const modal = ensureArchiveListModal();
+
+        const title = modal.querySelector("#archiveListModalTitle");
+
+        const count = modal.querySelector("#archiveListModalCount");
+
+        const itemsContainer = modal.querySelector("#archiveListModalItems");
+
+        activeArchiveListType = type;
+
+        title.textContent = isMajor ? "Major Plans" : "Daily Growth";
+
+        let records = [];
+
+        try {
+          const savedData = localStorage.getItem(storageKey);
+          records = savedData ? JSON.parse(savedData) : [];
+
+          if (!Array.isArray(records)) {
+            throw new Error("Invalid archive data.");
+          }
+        } catch (error) {
+          console.error("Unable to load archive list:", error);
+
+          itemsContainer.innerHTML = `
+      <p class="archive-list-empty">
+        Unable to load your saved intentions.
+        Please try again.
+      </p>
+    `;
+
+          count.textContent = "List unavailable";
+          modal.classList.add("is-open");
+          modal.setAttribute("aria-hidden", "false");
+
+          return;
+        }
+
+        // Update the visible Yearly Archive card counter.
+        if (countElement) {
+          countElement.textContent = records.length;
+        }
+
+        count.textContent =
+          records.length +
+          (records.length === 1 ? " saved intention" : " saved intentions");
+
+        itemsContainer.innerHTML = "";
+
+        if (records.length === 0) {
+          const emptyMessage = document.createElement("p");
+          emptyMessage.className = "archive-list-empty";
+          emptyMessage.textContent = isMajor
+            ? "Your Major Plans will appear here once you save them in GROWTH."
+            : "Your Daily Intentions will appear here once you save them in GROWTH.";
+
+          itemsContainer.appendChild(emptyMessage);
+        } else {
+          records.forEach((record) => {
+            const button = document.createElement("button");
+
+            button.type = "button";
+            button.className = "archive-list-item";
+            button.dataset.recordId = record.id;
+
+            const itemTitle = document.createElement("span");
+            itemTitle.className = "archive-list-item-title";
+            itemTitle.textContent =
+              record.title ||
+              (isMajor ? "Untitled Major Plan" : "Untitled Intention");
+
+            const itemStatus = document.createElement("span");
+            itemStatus.className = "archive-list-item-status";
+            itemStatus.textContent = isMajor
+              ? record.status || "Planning"
+              : record.progress || "Not Started";
+
+            button.append(itemTitle, itemStatus);
+            itemsContainer.appendChild(button);
+          });
+        }
+
+        modal.classList.add("is-open");
+        modal.setAttribute("aria-hidden", "false");
+
+        modal.querySelector("#archiveListModalClose").focus();
+      }
+
+      function closeArchiveListModal() {
+        const modal = document.getElementById("archiveListModal");
+
+        if (!modal) return;
+
+        modal.classList.remove("is-open");
+        modal.setAttribute("aria-hidden", "true");
+
+        activeArchiveListType = null;
+      }
+
+      // Open the appropriate list from the Yearly Archive cards.
+      document
+        .getElementById("archiveMajorCard")
+        .addEventListener("click", () => {
+          openArchiveListModal("major");
+        });
+
+      document
+        .getElementById("archiveDailyCard")
+        .addEventListener("click", () => {
+          openArchiveListModal("daily");
+        });
+
+      // Close the modal with the Escape key.
+      document.addEventListener("keydown", (event) => {
+        const modal = document.getElementById("archiveListModal");
+
+        if (
+          event.key === "Escape" &&
+          modal &&
+          modal.classList.contains("is-open")
+        ) {
+          closeArchiveListModal();
+        }
+      });
 
       let currentStarsRecordType = null;
       let currentStarsRecordId = null;
