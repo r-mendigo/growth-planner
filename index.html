@@ -7018,6 +7018,7 @@ Health & Wellbeing</textarea
         { icon: "🌱", label: "GROWTH Framework" },
         { icon: "📚", label: "Yearly Archive" },
         { icon: "✨", label: "Stars" },
+        { icon: "☁️", label: "Backup & Restore", action: "backup" },
         { icon: "✨", label: "Add Intention", action: "add" },
         /*{ icon: "✨", label: "Personal Birth Chart" },*/
       ];
@@ -7077,6 +7078,10 @@ Health & Wellbeing</textarea
 
         if (item.action === "backup") {
           button.addEventListener("click", () => {
+            menuItems.classList.remove("is-open");
+            menuBtn.textContent = "☰";
+            menuBtn.setAttribute("aria-expanded", "false");
+
             openBackupModal();
           });
         }
@@ -9809,8 +9814,8 @@ Health & Wellbeing</textarea
 
           <div class="backup-restore-warning">
             Restoring this file will replace the current
-            planner data. A safety backup of your current
-            data will be downloaded before restoration.
+            planner data. For your protection, export your current
+            planner data before restoring another backup.
           </div>
 
           <div class="backup-modal-actions">
@@ -10215,7 +10220,7 @@ Health & Wellbeing</textarea
         const confirmed = window.confirm(
           "Restore this GROWTH Planner backup?\n\n" +
             "Your current planner data will be replaced.\n\n" +
-            "A safety backup of your current data will be downloaded first.",
+            "Please export your current data first if you wish to keep a copy.",
         );
 
         if (!confirmed) return;
